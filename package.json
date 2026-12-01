@@ -47,7 +47,7 @@
     "vue-tsc": "^2.2.12"
   },
   "dependencies": {
-    "cheerio": "1.0.0-rc.12",
+    "cheerio": "1.2.0",
     "css-shorthand-parser": "^0.3.9",
     "css-shorthand-properties": "^1.1.2",
     "domhandler": "^5.0.3",

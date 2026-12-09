@@ -1,5 +1,11 @@
 ## [1.0.1](https://github.com/ActiveEngagement/capsule-capsulate/compare/v1.0.0...v1.0.1) (2025-07-16)
 
+## 1.2.4
+
+### Patch Changes
+
+- [#34](https://github.com/ActiveEngagement/capsule-capsulate/pull/34) [`5f4154a`](https://github.com/ActiveEngagement/capsule-capsulate/commit/5f4154a3b1a851cc5b7525a281898f8f941a98ec) Thanks [@actengage](https://github.com/actengage)! - Update dependencies, including cheerio 1.2, TypeScript 6 and Changesets 3.
+
 ## 1.2.3
 
 ### Patch Changes

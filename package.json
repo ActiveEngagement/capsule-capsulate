@@ -13,7 +13,8 @@
     "dev": "vite dev",
     "build": "tsc --noEmit && vite build && tsc --emitDeclarationOnly --project tsconfig.types.json",
     "test": "vitest run",
-    "release": "changeset publish"
+    "release": "changeset publish",
+    "prepare": "husky"
   },
   "repository": {
     "type": "git",
@@ -43,7 +44,7 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.62.1",
     "vite": "^8.1.2",
-    "vitest": "^4.1.9",
+    "vitest": "^4.1.12",
     "vue-tsc": "^2.2.12"
   },
   "dependencies": {

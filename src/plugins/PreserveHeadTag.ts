@@ -1,4 +1,5 @@
-import { AnyNode, Cheerio, CheerioAPI } from 'cheerio';
+import { Cheerio, CheerioAPI } from 'cheerio';
+import type { AnyNode } from 'domhandler';
 import { BasePlugin } from '../Plugin';
 import { cheerio, isFragment } from '../helpers';
 

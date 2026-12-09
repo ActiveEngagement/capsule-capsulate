@@ -1,4 +1,5 @@
-import { Cheerio, type AnyNode } from 'cheerio';
+import { Cheerio } from 'cheerio';
+import type { AnyNode } from 'domhandler';
 // @ts-ignore
 import parse from 'css-shorthand-parser';
 // @ts-ignore

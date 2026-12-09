@@ -1,4 +1,5 @@
-import { AnyNode, Cheerio, CheerioAPI } from 'cheerio';
+import { Cheerio, CheerioAPI } from 'cheerio';
+import type { AnyNode } from 'domhandler';
 import { BaseDomPlugin } from '../DomPlugin';
 
 export class RemoveDisplayNone extends BaseDomPlugin {

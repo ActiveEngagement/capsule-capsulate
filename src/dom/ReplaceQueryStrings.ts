@@ -1,4 +1,5 @@
-import { AnyNode, Cheerio } from 'cheerio';
+import { Cheerio } from 'cheerio';
+import type { AnyNode } from 'domhandler';
 import { BaseDomPlugin } from '../DomPlugin';
 import { escapeRegExp, extractMsoCommentNodes, extractUrlsFromMsoCommentNode, replaceQueryString, type SourceCodeReplacement } from '../helpers';
 

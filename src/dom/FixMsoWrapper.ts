@@ -1,4 +1,5 @@
-import { type Cheerio, type CheerioAPI, type Element } from 'cheerio';
+import { type Cheerio, type CheerioAPI } from 'cheerio';
+import type { Element } from 'domhandler';
 import { pickBy } from 'lodash-es';
 // @ts-ignore
 import * as units from 'units-css';

@@ -1,4 +1,5 @@
-import { CheerioAPI, Element } from 'cheerio';
+import { CheerioAPI } from 'cheerio';
+import type { Element } from 'domhandler';
 import { BaseDomPlugin } from '../DomPlugin';
 
 export class ApplyHeadStyles extends BaseDomPlugin {

@@ -1,4 +1,5 @@
-import { Cheerio, type AnyNode, type CheerioAPI } from 'cheerio';
+import { Cheerio, type CheerioAPI } from 'cheerio';
+import type { AnyNode } from 'domhandler';
 import { BasePlugin } from '../Plugin';
 
 export type PreviewTextHtml = Cheerio<AnyNode> | string | undefined | null;

@@ -1,4 +1,5 @@
-import { AnyNode, Cheerio, Element } from 'cheerio';
+import { Cheerio } from 'cheerio';
+import type { AnyNode, Element } from 'domhandler';
 import { BaseDomPlugin } from '../DomPlugin';
 
 function isVoidElement($el: Cheerio<AnyNode>) {

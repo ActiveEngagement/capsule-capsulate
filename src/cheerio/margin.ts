@@ -1,5 +1,6 @@
 
-import { Cheerio, type AnyNode } from 'cheerio';
+import { Cheerio } from 'cheerio';
+import type { AnyNode } from 'domhandler';
 
 declare module 'cheerio' {
     interface Cheerio<T> {

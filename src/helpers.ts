@@ -1,5 +1,6 @@
 import { parse } from 'capsule-lint';
-import { Cheerio, CheerioAPI, load, type AnyNode, type BasicAcceptedElems, type CheerioOptions } from 'cheerio';
+import { Cheerio, CheerioAPI, load, type BasicAcceptedElems, type CheerioOptions } from 'cheerio';
+import type { AnyNode } from 'domhandler';
 import { Comment } from 'domhandler';
 import { computed, ref } from 'vue';
 import { type DomPlugin } from './DomPlugin';

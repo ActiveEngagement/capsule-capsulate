@@ -1,5 +1,11 @@
 ## [1.0.1](https://github.com/ActiveEngagement/capsule-capsulate/compare/v1.0.0...v1.0.1) (2025-07-16)
 
+## 1.2.5
+
+### Patch Changes
+
+- [#37](https://github.com/ActiveEngagement/capsule-capsulate/pull/37) [`62924dc`](https://github.com/ActiveEngagement/capsule-capsulate/commit/62924dcfcce1a153fd1b51f15c042583ab9125f4) Thanks [@actengage](https://github.com/actengage)! - Update dependencies, including juice 12.2 and vite 8.4.
+
 ## 1.2.4
 
 ### Patch Changes

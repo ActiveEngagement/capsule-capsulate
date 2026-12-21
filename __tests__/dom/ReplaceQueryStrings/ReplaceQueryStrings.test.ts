@@ -272,6 +272,82 @@ describe('replacements inside mso comments', () => {
 
         expect(result).toBe(html);
     });
+
+    test('handles mso hrefs with HTML-encoded &amp; between params and at the end of the query', async() => {
+        const html = [
+            '<table><tr><td>',
+            '<!--[if mso]>',
+            '<v:rect xmlns:v="urn:schemas-microsoft-com:vml" href="https://google.com/p?recurring=true&vin=123&amp;" style="width:340px;">',
+            '<w:anchorlock/><center>TAKE THE SURVEY</center>',
+            '</v:rect>',
+            '<![endif]-->',
+            '<!--[if !mso]><!-->',
+            '<a href="https://google.com/p?recurring=true&vin=123">TAKE THE SURVEY</a>',
+            '<!--<![endif]-->',
+            '</td></tr></table>'
+        ].join('\n');
+
+        const added = await manipulate(html, [
+            new ReplaceQueryStrings({
+                sourceCodes: [
+                    { key: 'utm_term', to: 'survey1' }
+                ]
+            })
+        ]);
+
+        expect(added.match(/utm_term=survey1/g)).toHaveLength(2);
+        expect(added).toContain('<v:rect xmlns:v="urn:schemas-microsoft-com:vml" href="https://google.com/p?recurring=true&vin=123&utm_term=survey1" style="width:340px;">');
+        expect(added).toContain('<w:anchorlock/>');
+
+        const edited = await manipulate(added, [
+            new ReplaceQueryStrings({
+                sourceCodes: [
+                    { key: 'utm_term', from: 'survey1', to: 'survey2' }
+                ]
+            })
+        ]);
+
+        expect(edited.match(/utm_term=survey2/g)).toHaveLength(2);
+        expect(edited).not.toContain('survey1');
+
+        const deleted = await manipulate(edited, [
+            new ReplaceQueryStrings({
+                sourceCodes: [
+                    { key: 'utm_term', delete: true }
+                ]
+            })
+        ]);
+
+        expect(deleted).not.toContain('utm_term');
+    });
+
+    test('handles mso hrefs with &amp; between query params, single quotes, and root-level fragments', async() => {
+        const html = '<!--[if mso]><v:roundrect href=\'https://google.com/p?a=1&amp;b=2\' data-href="https://google.com/p?a=1&amp;b=2"></v:roundrect><![endif]-->';
+
+        const result = await manipulate(html, [
+            new ReplaceQueryStrings({
+                sourceCodes: [
+                    { key: 'utm_term', to: 'abc' }
+                ]
+            })
+        ]);
+
+        expect(result).toBe('<!--[if mso]><v:roundrect href=\'https://google.com/p?a=1&b=2&utm_term=abc\' data-href="https://google.com/p?a=1&amp;b=2"></v:roundrect><![endif]-->');
+    });
+
+    test('preserves $ replacement sequences in upserted values inside mso comments', async() => {
+        const html = '<div><!--[if mso]><v:roundrect href="https://google.com/?a=1&amp;b=2"><![endif]--></div>';
+
+        const result = await manipulate(html, [
+            new ReplaceQueryStrings({
+                sourceCodes: [
+                    { key: 'code', to: '${Recipient.Id}' }
+                ]
+            })
+        ]);
+
+        expect(result).toContain('href="https://google.com/?a=1&b=2&code=${Recipient.Id}"');
+    });
 });
 
 test('upserts a param exactly once on each duplicated URL inside an mso comment', async() => {

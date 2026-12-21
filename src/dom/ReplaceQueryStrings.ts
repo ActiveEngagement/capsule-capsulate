@@ -1,17 +1,42 @@
-import { Cheerio } from 'cheerio';
+import { Cheerio, CheerioAPI } from 'cheerio';
 import type { AnyNode } from 'domhandler';
 import { BaseDomPlugin } from '../DomPlugin';
-import { escapeRegExp, extractMsoCommentNodes, extractUrlsFromMsoCommentNode, replaceQueryString, type SourceCodeReplacement } from '../helpers';
+import { decodeHtmlEntities, extractMsoCommentNodes, replaceQueryString, type SourceCodeReplacement } from '../helpers';
 
 export type ReplaceQueryStringOptions = {
     sourceCodes: SourceCodeReplacement[]
 };
 
+const MSO_HREF_PATTERN = /((?:^|\s)href\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/gi;
+
+/**
+ * Rewrites `href` attributes inside an MSO conditional comment in a single
+ * pass, decoding HTML entities (such as `&amp;`) before parsing the URL so
+ * links whose raw comment text contains entities are not skipped.
+ */
+function replaceMsoCommentHrefs(data: string, sourceCodes: SourceCodeReplacement[]): string {
+    return data.replace(
+        MSO_HREF_PATTERN,
+        (full, prefix: string, doubleQuoted?: string, singleQuoted?: string, unquoted?: string) => {
+            const raw = doubleQuoted ?? singleQuoted ?? unquoted ?? '';
+            const quote = doubleQuoted !== undefined ? '"' : singleQuoted !== undefined ? "'" : '';
+            const decoded = decodeHtmlEntities(raw);
+            const updated = replaceQueryString(decoded, sourceCodes);
+
+            if(updated === decoded) {
+                return full;
+            }
+
+            return `${prefix}${quote}${updated}${quote}`;
+        }
+    );
+}
+
 export class ReplaceQueryStrings extends BaseDomPlugin<ReplaceQueryStringOptions> {
 
     defaultOptions(): ReplaceQueryStringOptions {
         return {
-            sourceCodes: [] 
+            sourceCodes: []
         };
     }
 
@@ -20,24 +45,19 @@ export class ReplaceQueryStrings extends BaseDomPlugin<ReplaceQueryStringOptions
 
         if(href) {
             $el.attr('href', replaceQueryString(href, this.options.sourceCodes));
-        }        
-    
-        const nodes = extractMsoCommentNodes($el);
+        }
 
-        for(const node of nodes) {
-            // MSO buttons repeat the same URL on both the hidden <a> and the
-            // <v:roundrect>, and one URL may be a prefix of another. Replace
-            // every occurrence of each unique URL in one pass, anchored to the
-            // attribute boundary that follows it (quote/whitespace/`>`), so a
-            // URL never re-matches as a prefix of an already-rewritten one.
-            const urls = new Set(extractUrlsFromMsoCommentNode(node));
-
-            for(const url of urls) {
-                const pattern = new RegExp(escapeRegExp(url) + '(?=["\'\\s<>])', 'g');
-
-                node.data = node.data.replace(pattern, replaceQueryString(url, this.options.sourceCodes));
-            }
+        for(const node of extractMsoCommentNodes($el)) {
+            node.data = replaceMsoCommentHrefs(node.data, this.options.sourceCodes);
         }
     }
-    
+
+    async postprocess($: CheerioAPI) {
+        for(const node of extractMsoCommentNodes($.root())) {
+            node.data = replaceMsoCommentHrefs(node.data, this.options.sourceCodes);
+        }
+
+        return $;
+    }
+
 }

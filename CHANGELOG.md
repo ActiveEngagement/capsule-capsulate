@@ -1,5 +1,11 @@
 ## [1.0.1](https://github.com/ActiveEngagement/capsule-capsulate/compare/v1.0.0...v1.0.1) (2025-07-16)
 
+## 1.2.6
+
+### Patch Changes
+
+- [#45](https://github.com/ActiveEngagement/capsule-capsulate/pull/45) [`e4ce68a`](https://github.com/ActiveEngagement/capsule-capsulate/commit/e4ce68a90bcf1b7273c36ee4c16677c66d5167b1) Thanks [@actengage](https://github.com/actengage)! - Fix `ReplaceQueryStrings` skipping MSO conditional comment links whose `href` contains HTML entities such as `&amp;`.
+
 ## 1.2.5
 
 ### Patch Changes
